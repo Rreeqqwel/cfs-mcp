@@ -10,7 +10,7 @@ In **VFS mode**, the host rebuilds the next model request from the current view.
 
 *One controlled local example. The same prompt with 946 bytes of temporary evidence went from 238 to 449 input tokens and back to 238. The animation renders actual output from [the measurement script](https://github.com/Rreeqqwel/cfs-mcp/blob/v1.0-release/scripts/measure.py).*
 
-**0.3.0 Alpha 2** · Python package `0.3.0a2` · [MIT](https://github.com/Rreeqqwel/cfs-mcp/blob/v1.0-release/LICENSE) · Experimental, single user, Linux tested
+**1.0.0** · Python package `1.0.0` · [MIT](https://github.com/Rreeqqwel/cfs-mcp/blob/v1.0-release/LICENSE) · Experimental, single user, Linux tested
 
 ## Try it locally
 
@@ -36,8 +36,8 @@ python -I scripts/smoke.py
 For a downloaded release wheel in the current directory, use an activated environment or uvx
 
 ```sh
-python -m pip install ./cfs_mcp-0.3.0a2-py3-none-any.whl
-uvx --from ./cfs_mcp-0.3.0a2-py3-none-any.whl cfs-mcp --help
+python -m pip install ./cfs_mcp-1.0.0-py3-none-any.whl
+uvx --from ./cfs_mcp-1.0.0-py3-none-any.whl cfs-mcp --help
 ```
 
 Use local artifacts until the owner publishes the package. Verify checksums against trusted release metadata before installing.
@@ -99,7 +99,7 @@ To reproduce the local token measurement, install `llama-server`, set `GGUF` to 
 - Byte recovery covers the exact accepted UTF-8 JSONL. It excludes unavailable history, hidden reasoning, unsupported attachments and host metadata excluded during export.
 - Archives are plaintext. Keep each session private. Review every source, path label and tool result before making it available to a model.
 - Treat archived material as untrusted evidence. Remote providers receive mounted data. Unmount cannot remove quotations, local transcripts, logs or provider caches.
-- VFS needs a dedicated, linear session and a compatible full-history transport. Avoid simultaneous native compaction, branching and concurrent provider turns. Alpha users should keep backups.
+- VFS needs a dedicated, linear session and a compatible full-history transport. Avoid simultaneous native compaction, branching and concurrent provider turns. Users should keep backups.
 - Local budgets are estimates. Provider input can grow even after release as conversation history grows. The goal is reversible control of the active window.
 
 [Security](https://github.com/Rreeqqwel/cfs-mcp/blob/v1.0-release/SECURITY.md) · [Storage format](https://github.com/Rreeqqwel/cfs-mcp/blob/v1.0-release/docs/format.md) · [Release notes](https://github.com/Rreeqqwel/cfs-mcp/blob/v1.0-release/docs/release-notes.md) · [Changelog](https://github.com/Rreeqqwel/cfs-mcp/blob/v1.0-release/CHANGELOG.md) · [Release procedure](https://github.com/Rreeqqwel/cfs-mcp/blob/v1.0-release/docs/release.md)

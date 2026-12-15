@@ -4,12 +4,11 @@ build-backend = "hatchling.build"
 
 [project]
 name = "cfs-mcp"
-version = "0.3.0a2"
+version = "1.0.0"
 description = "Virtual memory for AI agents with byte-exact transcript archives"
 readme = "README.md"
 keywords = ["mcp", "context", "agents", "archive"]
 classifiers = [
-  "Development Status :: 3 - Alpha",
   "Programming Language :: Python :: 3 :: Only",
   "Programming Language :: Python :: 3.11",
   "Programming Language :: Python :: 3.12",

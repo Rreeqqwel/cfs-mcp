@@ -1,6 +1,6 @@
 # Security and data handling
 
-This alpha targets one trusted local operator. Use a private local filesystem, private parent directories, a dedicated account or workspace and a different volume for each logical session. Keep all storage outside repositories and outside the agent's filesystem permissions. Directory names and session hashes are identifiers, never access credentials.
+This release targets one trusted local operator. Use a private local filesystem, private parent directories, a dedicated account or workspace and a different volume for each logical session. Keep all storage outside repositories and outside the agent's filesystem permissions. Directory names and session hashes are identifiers, never access credentials.
 
 ## Data lifecycle
 
@@ -21,4 +21,4 @@ Hashes detect accidental damage when the reference is trustworthy. They do not a
 
 ## Reporting
 
-Send a minimal synthetic reproducer through the repository's private vulnerability reporting channel if enabled, or contact the maintainer privately. Include versions and the affected mode. Never attach credentials, actual archives, private prompts, client configs or full logs to a public issue. The current alpha is the only release line under review.
+Send a minimal synthetic reproducer through the repository's private vulnerability reporting channel if enabled, or contact the maintainer privately. Include versions and the affected mode. Never attach credentials, actual archives, private prompts, client configs or full logs to a public issue. The current version is the only release line under review.

@@ -18,7 +18,7 @@ PLAN = [dict(path="profile", title="Profile", description="Test", ranges=[[1, 2]
 
 
 async def main():
-    assert version("cfs-mcp") == "0.3.0a2"
+    assert version("cfs-mcp") == "1.0.0"
     exe = Path(sysconfig.get_path("scripts")) / (
         "cfs-mcp.exe" if os.name == "nt" else "cfs-mcp"
     )

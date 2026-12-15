@@ -10,8 +10,8 @@ import zipfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-VERSION = "0.3.0a2"
-TAG = "0.3.0-alpha.2"
+VERSION = "1.0.0"
+TAG = "v1.0-release"
 CODE = """cfs_mcp/__init__.py cfs_mcp/archive.py cfs_mcp/files.py cfs_mcp/stdio.py cfs_mcp/vfs.py
 cfs_mcp/adapters/omp.ts cfs_mcp/adapters/opencode.py cfs_mcp/adapters/bridge.py cfs_mcp/adapters/checkpoint.py""".split()
 DOCS = """README.md LICENSE SECURITY.md CHANGELOG.md pyproject.toml docs/format.md docs/tools.md docs/release.md
@@ -49,14 +49,14 @@ def stage(dest, owner):
         require(src.resolve() == src, "Unexpected symlink")
         data = src.read_bytes()
         if owner and name == "pyproject.toml":
-            data += f'\n[project.urls]\nRepository = "https://github.com/{owner}/CFS-MCP"\n'.encode()
+            data += f'\n[project.urls]\nRepository = "https://github.com/{owner}/cfs-mcp"\n'.encode()
         if owner and name == "server.json":
             data = data.replace(b"io.github.OWNER/", f"io.github.{owner}/".encode())
         if owner and name == "README.md":
             require(b"mcp-name:" not in data, "README already bound")
             # PyPI does not resolve repository-relative README links.
-            base = f"https://github.com/{owner}/CFS-MCP/blob/v{TAG}/"
-            image = f"https://raw.githubusercontent.com/{owner}/CFS-MCP/v{TAG}/docs/demo.gif"
+            base = f"https://github.com/{owner}/cfs-mcp/blob/{TAG}/"
+            image = f"https://raw.githubusercontent.com/{owner}/cfs-mcp/{TAG}/docs/demo.gif"
             text = data.decode().replace("](docs/demo.gif)", f"]({image})")
             data = re.sub(
                 r"\]\(((?:docs|scripts)/[^)]+|LICENSE|SECURITY.md|CHANGELOG.md)\)",
@@ -66,7 +66,7 @@ def stage(dest, owner):
             data += f"\n<!-- mcp-name: io.github.{owner}/cfs-mcp -->\n".encode()
         if owner and name == "docs/release-notes.md":
             # The GitHub release body is rendered outside the docs directory.
-            base = f"https://github.com/{owner}/CFS-MCP/blob/v{TAG}/"
+            base = f"https://github.com/{owner}/cfs-mcp/blob/{TAG}/"
             data = re.sub(
                 r"\]\(((?:\.\./)?[a-zA-Z-]+\.md)\)",
                 lambda m: (
@@ -92,7 +92,7 @@ def validate(root):
         "project"
     ]
     require(
-        server["version"] == TAG
+        server["version"] == VERSION
         and meta["version"] == pkg["version"] == VERSION
         and meta["name"] == pkg["identifier"] == "cfs-mcp",
         "Version mismatch",

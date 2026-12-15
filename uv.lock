@@ -152,7 +152,7 @@ wheels = [
 
 [[package]]
 name = "cfs-mcp"
-version = "0.3.0a2"
+version = "1.0.0"
 source = { editable = "." }
 dependencies = [
     { name = "mcp" },

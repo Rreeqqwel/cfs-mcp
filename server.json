@@ -2,12 +2,12 @@
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "io.github.Rreeqqwel/cfs-mcp",
   "description": "Archive local JSONL transcripts and recover original records through semantic directories.",
-  "version": "0.3.0-alpha.2",
+  "version": "1.0.0",
   "packages": [
     {
       "registryType": "pypi",
       "identifier": "cfs-mcp",
-      "version": "0.3.0a2",
+      "version": "1.0.0",
       "transport": { "type": "stdio" },
       "packageArguments": [
         {

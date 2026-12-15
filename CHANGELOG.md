@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.0.0
+
+- Align the Python package and MCP Registry metadata with Git tag `v1.0-release`. Runtime behavior and experimental support limits are unchanged.
+
 ## 0.3.0 Alpha 2 (0.3.0a2)
 
 - Added reviewable OMP and OpenCode checkpoints and verified continuation across two cuts.
