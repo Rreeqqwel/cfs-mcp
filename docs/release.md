@@ -1,6 +1,6 @@
 # Release procedure
 
-Python uses `0.3.0a2`. The Git tag is `v0.3.0-alpha.2`. The registry server uses `0.3.0-alpha.2` and its PyPI package uses `0.3.0a2`. Alpha 1 already existed as a local build. Its artifacts must remain distinguishable. Never reuse an uploaded version.
+Python uses `0.3.0a2`. The Git tag is `v1.0-release`. The registry server uses `0.3.0-alpha.2` and its PyPI package uses `0.3.0a2`. Alpha 1 already existed as a local build. Its artifacts must remain distinguishable. Never reuse an uploaded version.
 
 ## Prepare a clean public tree
 
@@ -53,10 +53,10 @@ git add .github .gitattributes .gitignore cfs_mcp docs scripts tests LICENSE REA
 git diff --cached --stat
 git diff --cached --check
 git commit -m "Release CFS MCP 0.3.0 Alpha 2"
-git tag -a v0.3.0-alpha.2 -m "CFS MCP 0.3.0 Alpha 2"
+git tag -a v1.0-release -m "CFS MCP 0.3.0 Alpha 2"
 gh repo create "$OWNER/CFS-MCP" --public --source=. --remote=origin
 git push -u origin main
-git push origin v0.3.0-alpha.2
+git push origin v1.0-release
 ```
 
 Check the remote CI results and the exact tree. After the approved checks pass, publish the two archives to PyPI. Wait for index propagation and check the installed version and description before registering. Use [uv publishing](https://docs.astral.sh/uv/guides/package/) and the [official mcp-publisher CLI](https://modelcontextprotocol.io/registry/quickstart).
@@ -66,7 +66,7 @@ uv publish dist/*.whl dist/*.tar.gz
 uvx --refresh --from 'cfs-mcp==0.3.0a2' cfs-mcp --help
 mcp-publisher login github
 mcp-publisher publish
-gh release create v0.3.0-alpha.2 dist/*.whl dist/*.tar.gz dist/SHA256SUMS --verify-tag --prerelease --title "CFS MCP 0.3.0 Alpha 2" --notes-file docs/release-notes.md
+gh release create v1.0-release dist/*.whl dist/*.tar.gz dist/SHA256SUMS --verify-tag --prerelease --title "CFS MCP 0.3.0 Alpha 2" --notes-file docs/release-notes.md
 ```
 
 Check the registry for the exact server name and version. If registration fails after PyPI publication, fix registry-only metadata without replacing the package. Changes to package metadata or code require a new version, a rebuilt package and a fresh review. For a critical regression, stop recommending the build, communicate the issue privately to affected operators where possible, and consider yanking the affected version. Restore complete backed-up volumes when rolling clients back.
