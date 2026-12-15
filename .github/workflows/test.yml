@@ -1,0 +1,40 @@
+name: Release checks
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  test:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-latest]
+        python: ['3.11', '3.12', '3.13', '3.14']
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          version: '0.13.5'
+          python-version: ${{ matrix.python }}
+      - run: uv sync --locked
+      - run: uv run --locked ruff check cfs_mcp scripts tests
+      - run: uv run --locked python -m unittest discover -s tests
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        if: runner.os == 'Linux'
+        with:
+          node-version: '24'
+      - if: runner.os == 'Linux'
+        run: node tests/omp.mjs
+      - run: uv build
+      - run: uv run --locked python scripts/release.py --check dist
+      - shell: bash
+        run: |
+          uvx twine check dist/*.whl dist/*.tar.gz
+          uv venv smoke
+          py=smoke/bin/python
+          if [ "$RUNNER_OS" = Windows ]; then py=smoke/Scripts/python.exe; fi
+          uv pip install --python "$py" dist/*.whl
+          "$py" -I scripts/smoke.py

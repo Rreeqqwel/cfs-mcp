@@ -1,0 +1,78 @@
+[build-system]
+requires = ["hatchling>=1.26,<2"]
+build-backend = "hatchling.build"
+
+[project]
+name = "cfs-mcp"
+version = "0.3.0a2"
+description = "Virtual memory for AI agents with byte-exact transcript archives"
+readme = "README.md"
+keywords = ["mcp", "context", "agents", "archive"]
+classifiers = [
+  "Development Status :: 3 - Alpha",
+  "Programming Language :: Python :: 3 :: Only",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+  "Programming Language :: Python :: 3.14"
+]
+license = "MIT"
+license-files = ["LICENSE"]
+requires-python = ">=3.11"
+dependencies = ["mcp>=1.30,<2", "pydantic>=2.11,<3", "pydantic-core>=2.33,<3"]
+
+[project.scripts]
+cfs-mcp = "cfs_mcp:main"
+
+[dependency-groups]
+dev = ["ruff>=0.11", "hypothesis>=6.120"]
+
+[tool.ruff.lint]
+select = ["E4", "E7", "E9", "F", "I"]
+
+[tool.hatch.build.targets.wheel]
+only-include = [
+  "cfs_mcp/__init__.py",
+  "cfs_mcp/archive.py",
+  "cfs_mcp/files.py",
+  "cfs_mcp/stdio.py",
+  "cfs_mcp/vfs.py",
+  "cfs_mcp/adapters/omp.ts",
+  "cfs_mcp/adapters/opencode.py",
+  "cfs_mcp/adapters/bridge.py",
+  "cfs_mcp/adapters/checkpoint.py"
+]
+
+[tool.hatch.build.targets.sdist]
+ignore-vcs = true
+include = [
+  "/uv.lock",
+  "/scripts/smoke.py",
+  "/scripts/measure.py",
+  "/cfs_mcp/__init__.py",
+  "/cfs_mcp/archive.py",
+  "/cfs_mcp/files.py",
+  "/cfs_mcp/stdio.py",
+  "/cfs_mcp/vfs.py",
+  "/cfs_mcp/adapters/omp.ts",
+  "/cfs_mcp/adapters/opencode.py",
+  "/cfs_mcp/adapters/bridge.py",
+  "/cfs_mcp/adapters/checkpoint.py",
+  "/README.md",
+  "/LICENSE",
+  "/SECURITY.md",
+  "/CHANGELOG.md",
+  "/pyproject.toml",
+  "/docs/format.md",
+  "/docs/tools.md",
+  "/docs/release.md",
+  "/docs/adapters.md",
+  "/docs/integration.md",
+  "/docs/results.md",
+  "/docs/research.md",
+  "/docs/release-notes.md",
+  "/docs/demo.gif"
+]
+
+[project.urls]
+Repository = "https://github.com/Rreeqqwel/cfs-mcp"
