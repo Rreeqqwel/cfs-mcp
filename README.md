@@ -1,5 +1,7 @@
 # CFS MCP — Virtual memory for AI agents.
 
+[![Cfs MCP on mcprush](https://mcprush.com/badge/cfs-mcp/score.svg)](https://mcprush.com/to/cfs-mcp?ref=badge)
+
 **Archive everything. Load what you need. Unload when done.**
 
 An agent fixes an import bug. Forty turns later it needs the exact output from the old parser. A summary may have kept the conclusion and dropped the line that matters. CFS stores the original records from a reviewed export, keeps a small directory index in the conversation and lets the agent bring back just that line.
